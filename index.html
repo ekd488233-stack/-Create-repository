@@ -13,26 +13,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f1117;
-      --bg2: #161923;
-      --bg3: #1e2433;
-      --bg4: #252d3d;
-      --border: #2a3347;
-      --border2: #3a4560;
-      --text: #e8eaf0;
-      --text2: #8b94a8;
-      --text3: #5a6478;
-      --fixed: #4a9eff;
-      --fixed-dim: #1a3a5c;
-      --fixed-glow: rgba(74,158,255,0.15);
-      --variable: #ff8c42;
-      --variable-dim: #3d2010;
-      --variable-glow: rgba(255,140,66,0.15);
-      --success: #3ecf8e;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --radius: 12px;
+      --bg:      #f5f3ff;
+      --bg2:     #ffffff;
+      --bg3:     #ede9fe;
+      --bg4:     #e0d9fd;
+      --border:  #d4cdfb;
+      --border2: #b8aef7;
+      --text:    #2d2660;
+      --text2:   #6b64a0;
+      --text3:   #a09bc8;
+      --fixed:        #7c6fe0;
+      --fixed-dim:    #ede9fe;
+      --fixed-text:   #4c3fad;
+      --variable:     #e8803a;
+      --variable-dim: #fff0e6;
+      --variable-text:#b85a1a;
+      --success:      #3aab7b;
+      --success-dim:  #e6f7f1;
+      --danger:       #e05555;
+      --danger-dim:   #fdeaea;
+      --warning:      #d4960a;
+      --radius:    14px;
       --radius-sm: 8px;
+      --shadow:    0 2px 12px rgba(100,80,200,0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -42,337 +45,293 @@
       min-height: 100vh;
       font-size: 14px;
     }
-    .mono { font-family: 'DM Mono', monospace; }
     #root { display: flex; min-height: 100vh; }
 
-    /* Sidebar */
+    /* ── Sidebar ── */
     .sidebar {
       width: 220px;
       background: var(--bg2);
       border-right: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      top: 0; left: 0;
-      height: 100vh;
-      z-index: 100;
+      display: flex; flex-direction: column;
+      position: fixed; top: 0; left: 0;
+      height: 100vh; z-index: 100;
+      box-shadow: 2px 0 12px rgba(100,80,200,0.06);
     }
     .sidebar-logo {
-      padding: 24px 20px 20px;
+      padding: 22px 20px 18px;
       border-bottom: 1px solid var(--border);
     }
-    .sidebar-logo .logo-icon {
-      width: 36px; height: 36px;
-      background: linear-gradient(135deg, var(--fixed), #2563eb);
-      border-radius: 10px;
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, #a78bfa, #7c6fe0);
+      border-radius: 12px;
       display: flex; align-items: center; justify-content: center;
-      font-size: 18px; margin-bottom: 10px;
+      font-size: 20px; margin-bottom: 10px;
+      box-shadow: 0 4px 10px rgba(124,111,224,0.3);
     }
-    .sidebar-logo .logo-title {
-      font-size: 15px; font-weight: 700; color: var(--text);
-      line-height: 1.2;
-    }
-    .sidebar-logo .logo-sub {
-      font-size: 11px; color: var(--text3); margin-top: 2px;
-    }
-    .sidebar-nav { flex: 1; padding: 16px 12px; }
-    .nav-section-label {
+    .logo-title { font-size: 15px; font-weight: 700; color: var(--text); }
+    .logo-sub   { font-size: 11px; color: var(--text3); margin-top: 2px; }
+    .sidebar-nav { flex: 1; padding: 14px 10px; }
+    .nav-label {
       font-size: 10px; font-weight: 600; color: var(--text3);
-      text-transform: uppercase; letter-spacing: 1px;
-      padding: 8px 8px 6px;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 8px 10px 4px;
     }
     .nav-item {
       display: flex; align-items: center; gap: 10px;
-      padding: 10px 10px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      color: var(--text2);
+      padding: 10px 12px; border-radius: 10px;
+      cursor: pointer; color: var(--text2);
       font-size: 13px; font-weight: 500;
-      margin-bottom: 2px;
-      transition: all 0.15s;
+      margin-bottom: 2px; transition: all .15s;
       border: 1px solid transparent;
     }
     .nav-item:hover { background: var(--bg3); color: var(--text); }
     .nav-item.active {
-      background: var(--bg3);
-      color: var(--fixed);
+      background: var(--fixed-dim);
+      color: var(--fixed-text);
       border-color: var(--border);
+      font-weight: 600;
     }
-    .nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; }
+    .nav-item .ni { font-size: 17px; width: 22px; text-align: center; }
     .sidebar-footer {
-      padding: 16px;
+      padding: 14px 18px;
       border-top: 1px solid var(--border);
       font-size: 11px; color: var(--text3);
     }
 
-    /* Main content */
-    .main-content {
-      margin-left: 220px;
-      flex: 1;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    /* ── Main ── */
+    .main-content { margin-left: 220px; flex: 1; min-height: 100vh; display: flex; flex-direction: column; }
     .page-header {
       background: var(--bg2);
       border-bottom: 1px solid var(--border);
-      padding: 20px 32px;
+      padding: 18px 32px;
       display: flex; align-items: center; justify-content: space-between;
     }
-    .page-title { font-size: 20px; font-weight: 700; }
-    .page-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
-    .page-body { padding: 28px 32px; flex: 1; }
+    .page-title { font-size: 19px; font-weight: 700; color: var(--text); }
+    .page-sub   { font-size: 12px; color: var(--text3); margin-top: 3px; }
+    .page-body  { padding: 26px 32px; flex: 1; }
 
-    /* Cards */
-    .summary-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px; }
+    /* ── Cards ── */
+    .summary-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 24px; }
     .card {
       background: var(--bg2);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px 22px;
+      box-shadow: var(--shadow);
     }
-    .card-label { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 10px; }
-    .card-value { font-size: 26px; font-weight: 700; font-family: 'DM Mono', monospace; }
+    .card-label { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 10px; }
+    .card-value { font-size: 24px; font-weight: 700; font-family: 'DM Mono', monospace; }
     .card-change { font-size: 12px; margin-top: 6px; }
     .card-change.up { color: var(--danger); }
     .card-change.down { color: var(--success); }
     .card-change.neutral { color: var(--text3); }
-    .card.fixed-card { border-top: 3px solid var(--fixed); }
-    .card.fixed-card .card-value { color: var(--fixed); }
+    .card.fixed-card   { border-top: 3px solid var(--fixed); }
+    .card.fixed-card .card-value { color: var(--fixed-text); }
     .card.variable-card { border-top: 3px solid var(--variable); }
-    .card.variable-card .card-value { color: var(--variable); }
-    .card.total-card { border-top: 3px solid var(--success); }
+    .card.variable-card .card-value { color: var(--variable-text); }
+    .card.total-card  { border-top: 3px solid var(--success); }
     .card.total-card .card-value { color: var(--text); }
 
-    /* Charts */
-    .charts-row { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 28px; }
+    /* ── Charts ── */
+    .charts-row { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 24px; }
     .chart-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+      box-shadow: var(--shadow);
     }
-    .chart-title { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 18px; }
+    .chart-title { font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 16px; }
 
-    /* Month selector */
-    .month-bar {
-      display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
-    }
+    /* ── Controls ── */
+    .month-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
     .month-select {
-      background: var(--bg3); border: 1px solid var(--border);
+      background: var(--bg2); border: 1px solid var(--border);
       color: var(--text); border-radius: var(--radius-sm);
       padding: 8px 14px; font-size: 13px;
       font-family: 'Noto Sans KR', sans-serif;
       cursor: pointer; outline: none;
+      box-shadow: var(--shadow);
     }
     .month-select:focus { border-color: var(--fixed); }
+
     .btn {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 8px 16px; border-radius: var(--radius-sm);
       font-size: 13px; font-weight: 500; cursor: pointer;
-      border: none; transition: all 0.15s;
+      border: none; transition: all .15s;
       font-family: 'Noto Sans KR', sans-serif;
     }
-    .btn-primary { background: var(--fixed); color: #fff; }
-    .btn-primary:hover { background: #3a8eef; }
-    .btn-secondary { background: var(--bg3); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { background: var(--bg4); }
+    .btn-primary { background: var(--fixed); color: #fff; box-shadow: 0 2px 8px rgba(124,111,224,.35); }
+    .btn-primary:hover { background: var(--fixed-text); }
+    .btn-secondary { background: var(--bg2); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--bg3); }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-danger:hover { background: #dc3333; }
+    .btn-danger:hover { filter: brightness(.9); }
     .btn-sm { padding: 5px 10px; font-size: 12px; }
-    .btn-icon { padding: 7px; width: 32px; height: 32px; justify-content: center; }
+    .btn-icon { padding: 7px; width: 30px; height: 30px; justify-content: center; }
 
-    /* Table */
+    /* ── Table ── */
     .table-wrap {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow);
     }
     .table-toolbar {
-      padding: 16px 18px;
-      border-bottom: 1px solid var(--border);
-      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: var(--bg3);
     }
     .filter-chip {
-      padding: 5px 12px;
-      border-radius: 20px;
+      padding: 4px 12px; border-radius: 20px;
       font-size: 12px; font-weight: 500;
       cursor: pointer; border: 1px solid var(--border);
-      background: var(--bg3); color: var(--text2);
-      transition: all 0.15s;
+      background: var(--bg2); color: var(--text2); transition: all .15s;
     }
-    .filter-chip:hover { border-color: var(--fixed); color: var(--text); }
-    .filter-chip.active { background: var(--fixed-dim); border-color: var(--fixed); color: var(--fixed); }
-    .filter-chip.active.var { background: var(--variable-dim); border-color: var(--variable); color: var(--variable); }
+    .filter-chip:hover { border-color: var(--fixed); color: var(--fixed-text); }
+    .filter-chip.active { background: var(--fixed-dim); border-color: var(--fixed); color: var(--fixed-text); }
+    .filter-chip.active.var { background: var(--variable-dim); border-color: var(--variable); color: var(--variable-text); }
+
     table { width: 100%; border-collapse: collapse; }
     thead th {
-      padding: 11px 16px; text-align: left;
+      padding: 10px 16px; text-align: left;
       font-size: 11px; font-weight: 600; color: var(--text3);
-      text-transform: uppercase; letter-spacing: 0.8px;
+      text-transform: uppercase; letter-spacing: .8px;
       background: var(--bg3); border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
-    tbody tr {
-      border-bottom: 1px solid var(--border);
-      transition: background 0.1s;
-      cursor: pointer;
-    }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; cursor: pointer; }
     tbody tr:last-child { border-bottom: none; }
     tbody tr:hover { background: var(--bg3); }
-    td { padding: 12px 16px; font-size: 13px; }
-    .type-badge {
-      display: inline-block; padding: 3px 8px;
-      border-radius: 4px; font-size: 11px; font-weight: 600;
-    }
-    .type-badge.fixed { background: var(--fixed-dim); color: var(--fixed); }
-    .type-badge.variable { background: var(--variable-dim); color: var(--variable); }
-    .match-badge {
-      display: inline-block; padding: 3px 8px;
-      border-radius: 4px; font-size: 11px; font-weight: 600;
-    }
-    .match-badge.matched { background: rgba(62,207,142,0.15); color: var(--success); }
-    .match-badge.unmatched { background: rgba(239,68,68,0.12); color: var(--danger); }
-    .match-badge.na { background: var(--bg4); color: var(--text3); }
+    td { padding: 11px 16px; font-size: 13px; }
+
+    .type-badge { display: inline-block; padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+    .type-badge.fixed    { background: var(--fixed-dim);    color: var(--fixed-text); }
+    .type-badge.variable { background: var(--variable-dim); color: var(--variable-text); }
+
+    .match-badge { display: inline-block; padding: 3px 9px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+    .match-badge.matched   { background: var(--success-dim); color: var(--success); }
+    .match-badge.unmatched { background: var(--danger-dim);  color: var(--danger); }
+    .match-badge.na        { background: var(--bg3);          color: var(--text3); }
+
     .amount-cell { font-family: 'DM Mono', monospace; text-align: right; font-size: 13px; }
 
-    /* Modal */
+    /* ── Modal ── */
     .modal-overlay {
       position: fixed; inset: 0; z-index: 200;
-      background: rgba(0,0,0,0.6);
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px;
+      background: rgba(80,60,160,0.18);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
       backdrop-filter: blur(4px);
     }
     .modal {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      width: 100%; max-width: 520px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); width: 100%; max-width: 520px;
       max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(80,60,160,0.18);
     }
     .modal-header {
-      padding: 20px 24px;
-      border-bottom: 1px solid var(--border);
+      padding: 18px 22px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg3);
     }
-    .modal-title { font-size: 16px; font-weight: 700; }
-    .modal-body { padding: 24px; }
+    .modal-title { font-size: 15px; font-weight: 700; }
+    .modal-body  { padding: 22px; }
     .modal-footer {
-      padding: 16px 24px;
-      border-top: 1px solid var(--border);
-      display: flex; justify-content: flex-end; gap: 10px;
+      padding: 14px 22px; border-top: 1px solid var(--border);
+      display: flex; justify-content: flex-end; gap: 8px;
+      background: var(--bg3);
     }
 
-    /* Form */
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    /* ── Form ── */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
     .form-group.full { grid-column: 1 / -1; }
     .form-label { font-size: 12px; font-weight: 600; color: var(--text2); }
     .form-input, .form-select, .form-textarea {
-      background: var(--bg3); border: 1px solid var(--border);
+      background: var(--bg); border: 1px solid var(--border);
       color: var(--text); border-radius: var(--radius-sm);
       padding: 9px 12px; font-size: 13px;
-      font-family: 'Noto Sans KR', sans-serif;
-      outline: none; transition: border-color 0.15s;
-      width: 100%;
+      font-family: 'Noto Sans KR', sans-serif; outline: none;
+      transition: border-color .15s; width: 100%;
     }
-    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--fixed); }
-    .form-textarea { resize: vertical; min-height: 70px; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--fixed); background: var(--bg2); }
+    .form-textarea { resize: vertical; min-height: 68px; }
 
-    /* Upload area */
+    /* ── Upload ── */
     .upload-area {
-      border: 2px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 40px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .upload-area:hover, .upload-area.drag { border-color: var(--fixed); background: var(--fixed-glow); }
-    .upload-icon { font-size: 36px; margin-bottom: 12px; }
-    .upload-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
-    .upload-sub { font-size: 12px; color: var(--text3); }
-
-    /* Invoice table */
-    .invoice-card {
+      border: 2px dashed var(--border2); border-radius: var(--radius);
+      padding: 40px; text-align: center; cursor: pointer; transition: all .15s;
       background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      margin-top: 20px;
+    }
+    .upload-area:hover, .upload-area.drag { border-color: var(--fixed); background: var(--fixed-dim); }
+    .upload-icon  { font-size: 38px; margin-bottom: 10px; }
+    .upload-title { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .upload-sub   { font-size: 12px; color: var(--text3); }
+
+    /* ── Invoice card ── */
+    .invoice-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      margin-top: 18px; box-shadow: var(--shadow);
     }
     .invoice-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
       display: flex; align-items: center; justify-content: space-between;
+      background: var(--bg3);
     }
     .invoice-title { font-size: 14px; font-weight: 600; }
-    .stat-row { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 6px; }
-    .stat-item { font-size: 12px; color: var(--text2); }
-    .stat-item span { font-weight: 600; color: var(--text); }
 
-    /* Scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
-
-    /* Notification */
-    .toast {
-      position: fixed; bottom: 24px; right: 24px; z-index: 999;
-      background: var(--bg3); border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px 18px; font-size: 13px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-      animation: slideUp 0.25s ease;
-    }
-    @keyframes slideUp { from { transform: translateY(10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-
-    /* Empty state */
-    .empty-state { padding: 60px 20px; text-align: center; color: var(--text3); }
-    .empty-state .empty-icon { font-size: 40px; margin-bottom: 12px; }
-    .empty-state .empty-title { font-size: 15px; font-weight: 600; color: var(--text2); margin-bottom: 6px; }
-    .empty-state .empty-sub { font-size: 13px; }
-
-    /* Divider */
-    .divider { height: 1px; background: var(--border); margin: 20px 0; }
-
-    /* Matching stats */
-    .match-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 22px; }
+    /* ── Match stats ── */
+    .match-stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
     .match-stat-card {
-      background: var(--bg3); border: 1px solid var(--border);
-      border-radius: var(--radius-sm); padding: 16px;
-      text-align: center;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 16px; text-align: center;
+      box-shadow: var(--shadow);
     }
     .match-stat-card .val { font-size: 22px; font-weight: 700; font-family: 'DM Mono', monospace; margin-bottom: 4px; }
     .match-stat-card .lbl { font-size: 11px; color: var(--text3); }
 
-    /* Responsive */
-    @media (max-width: 900px) {
-      .sidebar { width: 60px; }
-      .sidebar-logo .logo-title, .sidebar-logo .logo-sub, .nav-item span, .nav-section-label { display: none; }
-      .main-content { margin-left: 60px; }
-      .nav-item { justify-content: center; padding: 12px; }
-      .nav-item .nav-icon { margin: 0; }
-      .summary-cards { grid-template-columns: 1fr; }
-      .charts-row { grid-template-columns: 1fr; }
-      .match-stats { grid-template-columns: repeat(2,1fr); }
-      .page-body { padding: 16px; }
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 22px; right: 22px; z-index: 999;
+      background: var(--fixed-text); color: #fff;
+      border-radius: var(--radius-sm); padding: 11px 18px; font-size: 13px;
+      box-shadow: 0 8px 24px rgba(80,60,160,.25);
+      animation: slideUp .22s ease;
     }
+    @keyframes slideUp { from { transform: translateY(10px); opacity:0; } to { transform: translateY(0); opacity:1; } }
 
-    .select-input { 
-      background: var(--bg3); border: 1px solid var(--border);
+    /* ── Misc ── */
+    .empty-state { padding: 52px 20px; text-align: center; color: var(--text3); }
+    .empty-state .empty-icon  { font-size: 38px; margin-bottom: 10px; }
+    .empty-state .empty-title { font-size: 15px; font-weight: 600; color: var(--text2); margin-bottom: 5px; }
+    .empty-state .empty-sub   { font-size: 13px; }
+
+    .select-input {
+      background: var(--bg2); border: 1px solid var(--border);
       color: var(--text); border-radius: var(--radius-sm);
       padding: 7px 12px; font-size: 12px; cursor: pointer;
       font-family: 'Noto Sans KR', sans-serif; outline: none;
     }
-    .flex { display: flex; }
-    .items-center { align-items: center; }
-    .gap-2 { gap: 8px; }
-    .gap-3 { gap: 12px; }
+    .footer-sum {
+      padding: 10px 16px; border-top: 1px solid var(--border);
+      display: flex; gap: 20px; justify-content: flex-end;
+      font-size: 12px; color: var(--text2); background: var(--bg3);
+    }
     .ml-auto { margin-left: auto; }
-    .text-right { text-align: right; }
-    .font-mono { font-family: 'DM Mono', monospace; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+    @media (max-width:900px) {
+      .sidebar { width: 58px; }
+      .logo-title,.logo-sub,.nav-item span,.nav-label { display:none; }
+      .main-content { margin-left: 58px; }
+      .nav-item { justify-content:center; padding:12px; }
+      .summary-cards { grid-template-columns: 1fr; }
+      .charts-row { grid-template-columns: 1fr; }
+      .match-stats { grid-template-columns: repeat(2,1fr); }
+      .page-body { padding: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -381,165 +340,133 @@
 const { useState, useEffect, useReducer, useCallback, useRef } = React;
 const { BarChart, Bar, XAxis, YAxis, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } = Recharts;
 
-// ─── Helpers ────────────────────────────────────────────────────────
-const fmt = (n) => '₩' + Math.round(n || 0).toLocaleString('ko-KR');
-const uid = () => Math.random().toString(36).slice(2, 10);
-const nowYM = () => {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
-};
+const fmt = n => '₩' + Math.round(n||0).toLocaleString('ko-KR');
+const uid = () => Math.random().toString(36).slice(2,10);
+const nowYM = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`; };
 const MONTHS = (() => {
-  const list = [];
-  const d = new Date();
-  for (let i = 0; i < 12; i++) {
-    const y = d.getFullYear() - Math.floor((d.getMonth() - i + 12) / 12);
-    const m = ((d.getMonth() - i) % 12 + 12) % 12;
-    list.push(`${y}-${String(m+1).padStart(2,'0')}`);
+  const l=[]; const d=new Date();
+  for(let i=0;i<12;i++){
+    const dt=new Date(d.getFullYear(),d.getMonth()-i,1);
+    l.push(`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`);
   }
-  return list;
+  return l;
 })();
-
 const CATEGORIES = ['인건비','임차료','통신비','소모품','광고비','보험료','수수료','세금·공과','복리후생','기타'];
-const PERIODS = ['매월','분기','연간','일회성'];
-const CATEGORY_COLORS = {
-  '인건비':'#4a9eff','임차료':'#ff8c42','통신비':'#3ecf8e','소모품':'#a78bfa',
-  '광고비':'#f59e0b','보험료':'#ec4899','수수료':'#06b6d4','세금·공과':'#84cc16',
-  '복리후생':'#fb923c','기타':'#64748b'
+const PERIODS    = ['매월','분기','연간','일회성'];
+const CAT_COLORS = {
+  '인건비':'#7c6fe0','임차료':'#e8803a','통신비':'#3aab7b','소모품':'#9b7fe8',
+  '광고비':'#e8a830','보험료':'#e05599','수수료':'#2a9d8f','세금·공과':'#7cb518',
+  '복리후생':'#e07040','기타':'#a09bc8'
 };
 
-// ─── Local Storage ────────────────────────────────────────────────
 const LS = {
-  get: (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch { return def; } },
-  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  get:(k,d)=>{ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch{return d;} },
+  set:(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} },
 };
 
-// ─── Seed Data ───────────────────────────────────────────────────
-const SEED_EXPENSES = [
-  { id:'e1', name:'사무실 임차료', type:'fixed', category:'임차료', amount:3500000, period:'매월', payDay:25, memo:'강남 본사', month:'2026-06' },
-  { id:'e2', name:'직원 급여', type:'fixed', category:'인건비', amount:12000000, period:'매월', payDay:25, memo:'3인 기준', month:'2026-06' },
-  { id:'e3', name:'인터넷·전화', type:'fixed', category:'통신비', amount:180000, period:'매월', payDay:15, memo:'KT 기업회선', month:'2026-06' },
-  { id:'e4', name:'구글 워크스페이스', type:'fixed', category:'통신비', amount:85000, period:'매월', payDay:10, memo:'10계정', month:'2026-06' },
-  { id:'e5', name:'페이스북 광고', type:'variable', category:'광고비', amount:2400000, period:'매월', payDay:30, memo:'6월 캠페인', month:'2026-06' },
-  { id:'e6', name:'사무용품 구매', type:'variable', category:'소모품', amount:230000, period:'일회성', payDay:8, memo:'', month:'2026-06' },
-  { id:'e7', name:'산재·고용보험', type:'fixed', category:'보험료', amount:420000, period:'매월', payDay:20, memo:'', month:'2026-06' },
-  { id:'e8', name:'세무 기장료', type:'fixed', category:'수수료', amount:220000, period:'매월', payDay:5, memo:'세무법인', month:'2026-06' },
-  { id:'e9', name:'직원 복리후생', type:'variable', category:'복리후생', amount:350000, period:'매월', payDay:30, memo:'식대·간식', month:'2026-06' },
-  { id:'e10', name:'사무실 임차료', type:'fixed', category:'임차료', amount:3500000, period:'매월', payDay:25, memo:'강남 본사', month:'2026-05' },
-  { id:'e11', name:'직원 급여', type:'fixed', category:'인건비', amount:12000000, period:'매월', payDay:25, memo:'3인 기준', month:'2026-05' },
-  { id:'e12', name:'인터넷·전화', type:'fixed', category:'통신비', amount:180000, period:'매월', payDay:15, memo:'', month:'2026-05' },
-  { id:'e13', name:'구글 워크스페이스', type:'fixed', category:'통신비', amount:85000, period:'매월', payDay:10, memo:'', month:'2026-05' },
-  { id:'e14', name:'페이스북 광고', type:'variable', category:'광고비', amount:1800000, period:'매월', payDay:30, memo:'5월 캠페인', month:'2026-05' },
-  { id:'e15', name:'세무 기장료', type:'fixed', category:'수수료', amount:220000, period:'매월', payDay:5, memo:'', month:'2026-05' },
-  { id:'e16', name:'산재·고용보험', type:'fixed', category:'보험료', amount:420000, period:'매월', payDay:20, memo:'', month:'2026-05' },
-];
-const SEED_INVOICES = [
-  { id:'i1', supplier:'강남빌딩관리㈜', supplyAmount:3181818, tax:318182, totalAmount:3500000, issueDate:'2026-06-25', matched:true, expenseId:'e1' },
-  { id:'i2', supplier:'KT비즈', supplyAmount:163636, tax:16364, totalAmount:180000, issueDate:'2026-06-15', matched:true, expenseId:'e3' },
-  { id:'i3', supplier:'페이스북코리아', supplyAmount:2181818, tax:218182, totalAmount:2400000, issueDate:'2026-06-30', matched:true, expenseId:'e5' },
-  { id:'i4', supplier:'한국세무법인', supplyAmount:200000, tax:20000, totalAmount:220000, issueDate:'2026-06-05', matched:true, expenseId:'e8' },
-  { id:'i5', supplier:'오피스디포', supplyAmount:209090, tax:20910, totalAmount:230000, issueDate:'2026-06-08', matched:false, expenseId:null },
-  { id:'i6', supplier:'네이버비즈니스', supplyAmount:500000, tax:50000, totalAmount:550000, issueDate:'2026-06-20', matched:false, expenseId:null },
-];
+const SEED = {
+  expenses:[
+    {id:'e1',name:'사무실 임차료',type:'fixed',category:'임차료',amount:3500000,period:'매월',payDay:25,memo:'강남 본사',month:'2026-06'},
+    {id:'e2',name:'직원 급여',type:'fixed',category:'인건비',amount:12000000,period:'매월',payDay:25,memo:'3인 기준',month:'2026-06'},
+    {id:'e3',name:'인터넷·전화',type:'fixed',category:'통신비',amount:180000,period:'매월',payDay:15,memo:'KT 기업회선',month:'2026-06'},
+    {id:'e4',name:'구글 워크스페이스',type:'fixed',category:'통신비',amount:85000,period:'매월',payDay:10,memo:'10계정',month:'2026-06'},
+    {id:'e5',name:'페이스북 광고',type:'variable',category:'광고비',amount:2400000,period:'매월',payDay:30,memo:'6월 캠페인',month:'2026-06'},
+    {id:'e6',name:'사무용품 구매',type:'variable',category:'소모품',amount:230000,period:'일회성',payDay:8,memo:'',month:'2026-06'},
+    {id:'e7',name:'산재·고용보험',type:'fixed',category:'보험료',amount:420000,period:'매월',payDay:20,memo:'',month:'2026-06'},
+    {id:'e8',name:'세무 기장료',type:'fixed',category:'수수료',amount:220000,period:'매월',payDay:5,memo:'세무법인',month:'2026-06'},
+    {id:'e9',name:'직원 복리후생',type:'variable',category:'복리후생',amount:350000,period:'매월',payDay:30,memo:'식대·간식',month:'2026-06'},
+    {id:'e10',name:'사무실 임차료',type:'fixed',category:'임차료',amount:3500000,period:'매월',payDay:25,memo:'',month:'2026-05'},
+    {id:'e11',name:'직원 급여',type:'fixed',category:'인건비',amount:12000000,period:'매월',payDay:25,memo:'',month:'2026-05'},
+    {id:'e12',name:'인터넷·전화',type:'fixed',category:'통신비',amount:180000,period:'매월',payDay:15,memo:'',month:'2026-05'},
+    {id:'e13',name:'페이스북 광고',type:'variable',category:'광고비',amount:1800000,period:'매월',payDay:30,memo:'',month:'2026-05'},
+    {id:'e14',name:'세무 기장료',type:'fixed',category:'수수료',amount:220000,period:'매월',payDay:5,memo:'',month:'2026-05'},
+    {id:'e15',name:'산재·고용보험',type:'fixed',category:'보험료',amount:420000,period:'매월',payDay:20,memo:'',month:'2026-05'},
+    {id:'e16',name:'사무실 임차료',type:'fixed',category:'임차료',amount:3500000,period:'매월',payDay:25,memo:'',month:'2026-04'},
+    {id:'e17',name:'직원 급여',type:'fixed',category:'인건비',amount:11500000,period:'매월',payDay:25,memo:'',month:'2026-04'},
+    {id:'e18',name:'광고비',type:'variable',category:'광고비',amount:3100000,period:'매월',payDay:30,memo:'',month:'2026-04'},
+  ],
+  invoices:[
+    {id:'i1',supplier:'강남빌딩관리㈜',supplyAmount:3181818,tax:318182,totalAmount:3500000,issueDate:'2026-06-25',matched:true,expenseId:'e1'},
+    {id:'i2',supplier:'KT비즈',supplyAmount:163636,tax:16364,totalAmount:180000,issueDate:'2026-06-15',matched:true,expenseId:'e3'},
+    {id:'i3',supplier:'페이스북코리아',supplyAmount:2181818,tax:218182,totalAmount:2400000,issueDate:'2026-06-30',matched:true,expenseId:'e5'},
+    {id:'i4',supplier:'한국세무법인',supplyAmount:200000,tax:20000,totalAmount:220000,issueDate:'2026-06-05',matched:true,expenseId:'e8'},
+    {id:'i5',supplier:'오피스디포',supplyAmount:209090,tax:20910,totalAmount:230000,issueDate:'2026-06-08',matched:false,expenseId:null},
+    {id:'i6',supplier:'네이버비즈니스',supplyAmount:500000,tax:50000,totalAmount:550000,issueDate:'2026-06-20',matched:false,expenseId:null},
+  ]
+};
 
-// ─── Reducer ────────────────────────────────────────────────────
-function appReducer(state, action) {
+function appReducer(state,action){
   let next;
-  switch(action.type) {
-    case 'ADD_EXPENSE':
-      next = { ...state, expenses: [...state.expenses, action.payload] };
-      break;
-    case 'UPDATE_EXPENSE':
-      next = { ...state, expenses: state.expenses.map(e => e.id === action.payload.id ? action.payload : e) };
-      break;
-    case 'DELETE_EXPENSE':
-      next = { ...state, expenses: state.expenses.filter(e => e.id !== action.payload) };
-      break;
-    case 'ADD_INVOICES':
-      next = { ...state, invoices: [...state.invoices, ...action.payload] };
-      break;
+  switch(action.type){
+    case 'ADD_EXPENSE':    next={...state,expenses:[...state.expenses,action.payload]}; break;
+    case 'UPDATE_EXPENSE': next={...state,expenses:state.expenses.map(e=>e.id===action.payload.id?action.payload:e)}; break;
+    case 'DELETE_EXPENSE': next={...state,expenses:state.expenses.filter(e=>e.id!==action.payload)}; break;
+    case 'ADD_INVOICES':   next={...state,invoices:[...state.invoices,...action.payload]}; break;
     case 'MATCH_INVOICE':
-      next = {
-        ...state,
-        invoices: state.invoices.map(inv =>
-          inv.id === action.invoiceId ? { ...inv, matched: true, expenseId: action.expenseId } : inv
-        ),
-        expenses: state.expenses.map(e =>
-          e.id === action.expenseId ? { ...e, matchedInvoiceId: action.invoiceId } : e
-        ),
-      };
+      next={...state,
+        invoices:state.invoices.map(i=>i.id===action.invoiceId?{...i,matched:true,expenseId:action.expenseId}:i),
+        expenses:state.expenses.map(e=>e.id===action.expenseId?{...e,matchedInvoiceId:action.invoiceId}:e)};
       break;
     case 'UNMATCH_INVOICE':
-      next = {
-        ...state,
-        invoices: state.invoices.map(inv =>
-          inv.id === action.invoiceId ? { ...inv, matched: false, expenseId: null } : inv
-        ),
-        expenses: state.expenses.map(e =>
-          e.id === action.expenseId ? { ...e, matchedInvoiceId: null } : e
-        ),
-      };
+      next={...state,
+        invoices:state.invoices.map(i=>i.id===action.invoiceId?{...i,matched:false,expenseId:null}:i),
+        expenses:state.expenses.map(e=>e.id===action.expenseId?{...e,matchedInvoiceId:null}:e)};
       break;
-    case 'DELETE_INVOICE':
-      next = { ...state, invoices: state.invoices.filter(i => i.id !== action.payload) };
-      break;
+    case 'DELETE_INVOICE': next={...state,invoices:state.invoices.filter(i=>i.id!==action.payload)}; break;
     default: return state;
   }
-  LS.set('app_state', next);
-  return next;
+  LS.set('app_state_v2',next); return next;
 }
 
-// ─── Toast ──────────────────────────────────────────────────────
-function useToast() {
-  const [toasts, setToasts] = useState([]);
-  const show = useCallback((msg, type='info') => {
-    const id = uid();
-    setToasts(t => [...t, { id, msg, type }]);
-    setTimeout(() => setToasts(t => t.filter(x => x.id !== id)), 2500);
-  }, []);
-  return { toasts, show };
+function useToast(){
+  const [toasts,setToasts]=useState([]);
+  const show=useCallback((msg)=>{
+    const id=uid();
+    setToasts(t=>[...t,{id,msg}]);
+    setTimeout(()=>setToasts(t=>t.filter(x=>x.id!==id)),2500);
+  },[]);
+  return {toasts,show};
 }
 
-// ─── Expense Modal ───────────────────────────────────────────────
-function ExpenseModal({ expense, onSave, onDelete, onClose, currentMonth }) {
-  const isNew = !expense;
-  const [form, setForm] = useState(expense || {
-    name:'', type:'fixed', category:'인건비', amount:'', period:'매월', payDay:'', memo:'', month: currentMonth
-  });
-  const set = (k, v) => setForm(f => ({ ...f, [k]: v }));
-  const save = () => {
-    if (!form.name || !form.amount) return alert('항목명과 금액을 입력하세요.');
-    onSave({ ...form, id: form.id || uid(), amount: parseInt(String(form.amount).replace(/[^0-9]/g,'')) });
+/* ── Expense Modal ── */
+function ExpenseModal({expense,onSave,onDelete,onClose,currentMonth}){
+  const isNew=!expense;
+  const [form,setForm]=useState(expense||{name:'',type:'fixed',category:'인건비',amount:'',period:'매월',payDay:'',memo:'',month:currentMonth});
+  const set=(k,v)=>setForm(f=>({...f,[k]:v}));
+  const save=()=>{
+    if(!form.name||!form.amount) return alert('항목명과 금액을 입력하세요.');
+    onSave({...form,id:form.id||uid(),amount:parseInt(String(form.amount).replace(/[^0-9]/g,''))});
     onClose();
   };
   return (
-    <div className="modal-overlay" onClick={e => e.target === e.currentTarget && onClose()}>
+    <div className="modal-overlay" onClick={e=>e.target===e.currentTarget&&onClose()}>
       <div className="modal">
         <div className="modal-header">
-          <span className="modal-title">{isNew ? '비용 항목 추가' : '비용 항목 수정'}</span>
+          <span className="modal-title">{isNew?'비용 항목 추가':'비용 항목 수정'}</span>
           <button className="btn btn-secondary btn-sm btn-icon" onClick={onClose}>✕</button>
         </div>
         <div className="modal-body">
           <div className="form-grid">
             <div className="form-group full">
               <label className="form-label">항목명 *</label>
-              <input className="form-input" value={form.name} onChange={e=>set('name',e.target.value)} placeholder="예: 사무실 임차료" />
+              <input className="form-input" value={form.name} onChange={e=>set('name',e.target.value)} placeholder="예: 사무실 임차료"/>
             </div>
             <div className="form-group">
-              <label className="form-label">비용 유형 *</label>
+              <label className="form-label">비용 유형</label>
               <select className="form-select" value={form.type} onChange={e=>set('type',e.target.value)}>
-                <option value="fixed">🔵 고정비</option>
-                <option value="variable">🟠 변동비</option>
+                <option value="fixed">고정비</option>
+                <option value="variable">변동비</option>
               </select>
             </div>
             <div className="form-group">
-              <label className="form-label">카테고리 *</label>
+              <label className="form-label">카테고리</label>
               <select className="form-select" value={form.category} onChange={e=>set('category',e.target.value)}>
                 {CATEGORIES.map(c=><option key={c}>{c}</option>)}
               </select>
             </div>
             <div className="form-group">
               <label className="form-label">금액 (원) *</label>
-              <input className="form-input" type="number" value={form.amount} onChange={e=>set('amount',e.target.value)} placeholder="0" />
+              <input className="form-input" type="number" value={form.amount} onChange={e=>set('amount',e.target.value)} placeholder="0"/>
             </div>
             <div className="form-group">
               <label className="form-label">지급 주기</label>
@@ -549,7 +476,7 @@ function ExpenseModal({ expense, onSave, onDelete, onClose, currentMonth }) {
             </div>
             <div className="form-group">
               <label className="form-label">지급일</label>
-              <input className="form-input" type="number" min="1" max="31" value={form.payDay} onChange={e=>set('payDay',e.target.value)} placeholder="25" />
+              <input className="form-input" type="number" min="1" max="31" value={form.payDay} onChange={e=>set('payDay',e.target.value)} placeholder="25"/>
             </div>
             <div className="form-group">
               <label className="form-label">적용 월</label>
@@ -559,12 +486,12 @@ function ExpenseModal({ expense, onSave, onDelete, onClose, currentMonth }) {
             </div>
             <div className="form-group full">
               <label className="form-label">메모</label>
-              <textarea className="form-textarea" value={form.memo} onChange={e=>set('memo',e.target.value)} placeholder="참고사항 입력..." />
+              <textarea className="form-textarea" value={form.memo} onChange={e=>set('memo',e.target.value)} placeholder="참고사항..."/>
             </div>
           </div>
         </div>
         <div className="modal-footer">
-          {!isNew && <button className="btn btn-danger" onClick={()=>{onDelete(form.id);onClose();}}>삭제</button>}
+          {!isNew&&<button className="btn btn-danger" onClick={()=>{onDelete(form.id);onClose();}}>삭제</button>}
           <button className="btn btn-secondary" onClick={onClose}>취소</button>
           <button className="btn btn-primary" onClick={save}>저장</button>
         </div>
@@ -573,93 +500,64 @@ function ExpenseModal({ expense, onSave, onDelete, onClose, currentMonth }) {
   );
 }
 
-// ─── Match Modal ─────────────────────────────────────────────────
-function MatchModal({ expense, invoices, onMatch, onClose }) {
-  const available = invoices.filter(i => !i.matched || i.expenseId === expense.id);
+/* ── Match Modal ── */
+function MatchModal({expense,invoices,onMatch,onClose}){
+  const available=invoices.filter(i=>!i.matched||i.expenseId===expense.id);
   return (
-    <div className="modal-overlay" onClick={e => e.target === e.currentTarget && onClose()}>
-      <div className="modal" style={{maxWidth:600}}>
+    <div className="modal-overlay" onClick={e=>e.target===e.currentTarget&&onClose()}>
+      <div className="modal" style={{maxWidth:580}}>
         <div className="modal-header">
           <span className="modal-title">계산서 연결 — {expense.name}</span>
           <button className="btn btn-secondary btn-sm btn-icon" onClick={onClose}>✕</button>
         </div>
-        <div className="modal-body" style={{padding:'16px 20px'}}>
-          {available.length === 0 ? (
-            <div className="empty-state"><div className="empty-icon">📄</div><div className="empty-title">연결 가능한 계산서 없음</div></div>
-          ) : (
-            <table style={{width:'100%',borderCollapse:'collapse'}}>
-              <thead><tr>
-                {['공급자','공급가액','세액','합계','일자',''].map(h=>(
-                  <th key={h} style={{padding:'8px 10px',textAlign:'left',fontSize:'11px',color:'var(--text3)',borderBottom:'1px solid var(--border)'}}>{h}</th>
-                ))}
-              </tr></thead>
-              <tbody>
-                {available.map(inv=>(
+        <div className="modal-body" style={{padding:'14px 18px'}}>
+          {available.length===0
+            ? <div className="empty-state"><div className="empty-icon">📄</div><div className="empty-title">연결 가능한 계산서 없음</div></div>
+            : <table style={{width:'100%',borderCollapse:'collapse'}}>
+                <thead><tr>{['공급자','합계','일자',''].map(h=><th key={h} style={{padding:'8px 10px',textAlign:'left',fontSize:11,color:'var(--text3)',borderBottom:'1px solid var(--border)',background:'var(--bg3)'}}>{h}</th>)}</tr></thead>
+                <tbody>{available.map(inv=>(
                   <tr key={inv.id} style={{borderBottom:'1px solid var(--border)'}}>
                     <td style={{padding:'10px'}}>{inv.supplier}</td>
-                    <td className="amount-cell" style={{padding:'10px'}}>{fmt(inv.supplyAmount)}</td>
-                    <td className="amount-cell" style={{padding:'10px'}}>{fmt(inv.tax)}</td>
                     <td className="amount-cell" style={{padding:'10px',fontWeight:600}}>{fmt(inv.totalAmount)}</td>
-                    <td style={{padding:'10px',fontSize:'12px',color:'var(--text2)'}}>{inv.issueDate}</td>
+                    <td style={{padding:'10px',fontSize:12,color:'var(--text2)'}}>{inv.issueDate}</td>
                     <td style={{padding:'10px'}}>
-                      {inv.expenseId === expense.id
-                        ? <button className="btn btn-sm" style={{background:'var(--danger)',color:'#fff',border:'none'}} onClick={()=>{onMatch(null,inv.id,expense.id);onClose();}}>해제</button>
-                        : <button className="btn btn-primary btn-sm" onClick={()=>{onMatch(inv.id,null,expense.id);onClose();}}>연결</button>
-                      }
+                      {inv.expenseId===expense.id
+                        ? <button className="btn btn-sm btn-danger" onClick={()=>{onMatch(null,inv.id,expense.id);onClose();}}>해제</button>
+                        : <button className="btn btn-sm btn-primary" onClick={()=>{onMatch(inv.id,null,expense.id);onClose();}}>연결</button>}
                     </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
+                ))}</tbody>
+              </table>}
         </div>
       </div>
     </div>
   );
 }
 
-// ─── Dashboard Page ──────────────────────────────────────────────
-function Dashboard({ state, month, setMonth }) {
-  const curExp = state.expenses.filter(e => e.month === month);
-  const prevMonth = MONTHS[MONTHS.indexOf(month) + 1] || MONTHS[MONTHS.length-1];
-  const prevExp = state.expenses.filter(e => e.month === prevMonth);
+/* ── Dashboard ── */
+function Dashboard({state,month,setMonth}){
+  const cur=state.expenses.filter(e=>e.month===month);
+  const prevM=MONTHS[MONTHS.indexOf(month)+1]||null;
+  const prev=prevM?state.expenses.filter(e=>e.month===prevM):[];
+  const tf=cur.filter(e=>e.type==='fixed').reduce((s,e)=>s+e.amount,0);
+  const tv=cur.filter(e=>e.type==='variable').reduce((s,e)=>s+e.amount,0);
+  const tt=tf+tv;
+  const pf=prev.filter(e=>e.type==='fixed').reduce((s,e)=>s+e.amount,0);
+  const pv=prev.filter(e=>e.type==='variable').reduce((s,e)=>s+e.amount,0);
+  const pt=pf+pv;
+  const pct=(a,b)=>b?((a-b)/b*100).toFixed(1):null;
+  const Chg=({a,b})=>{ const p=pct(a,b); if(!p) return <div className="card-change neutral">전월 없음</div>; return <div className={`card-change ${p>0?'up':'down'}`}>{p>0?'▲':'▼'} {Math.abs(p)}% 전월 대비</div>; };
 
-  const totalFixed = curExp.filter(e=>e.type==='fixed').reduce((s,e)=>s+e.amount,0);
-  const totalVar = curExp.filter(e=>e.type==='variable').reduce((s,e)=>s+e.amount,0);
-  const total = totalFixed + totalVar;
-  const prevFixed = prevExp.filter(e=>e.type==='fixed').reduce((s,e)=>s+e.amount,0);
-  const prevVar = prevExp.filter(e=>e.type==='variable').reduce((s,e)=>s+e.amount,0);
-  const prevTotal = prevFixed + prevVar;
-
-  const pct = (cur, prev) => {
-    if (!prev) return null;
-    const p = ((cur - prev) / prev * 100).toFixed(1);
-    return { p, up: p > 0 };
-  };
-  const cp1 = pct(totalFixed, prevFixed);
-  const cp2 = pct(totalVar, prevVar);
-  const cp3 = pct(total, prevTotal);
-
-  // Chart data - last 6 months
-  const chartMonths = MONTHS.slice(0, 6).reverse();
-  const barData = chartMonths.map(m => {
-    const exps = state.expenses.filter(e => e.month === m);
-    return {
-      month: m.slice(5) + '월',
-      고정비: exps.filter(e=>e.type==='fixed').reduce((s,e)=>s+e.amount,0),
-      변동비: exps.filter(e=>e.type==='variable').reduce((s,e)=>s+e.amount,0),
-    };
-  });
-
-  // Pie data
-  const catMap = {};
-  curExp.forEach(e => { catMap[e.category] = (catMap[e.category] || 0) + e.amount; });
-  const pieData = Object.entries(catMap).map(([name, value]) => ({ name, value }));
-
-  const Change = ({ p }) => {
-    if (!p) return <div className="card-change neutral">전월 데이터 없음</div>;
-    return <div className={`card-change ${p.up?'up':'down'}`}>{p.up?'▲':'▼'} {Math.abs(p.p)}% 전월 대비</div>;
-  };
+  const chartM=MONTHS.slice(0,6).reverse();
+  const barData=chartM.map(m=>({
+    month:m.slice(5)+'월',
+    고정비:state.expenses.filter(e=>e.month===m&&e.type==='fixed').reduce((s,e)=>s+e.amount,0),
+    변동비:state.expenses.filter(e=>e.month===m&&e.type==='variable').reduce((s,e)=>s+e.amount,0),
+  }));
+  const catMap={};
+  cur.forEach(e=>{catMap[e.category]=(catMap[e.category]||0)+e.amount;});
+  const pieData=Object.entries(catMap).map(([name,value])=>({name,value}));
+  const top6=[...cur].sort((a,b)=>b.amount-a.amount).slice(0,6);
 
   return (
     <div>
@@ -669,167 +567,138 @@ function Dashboard({ state, month, setMonth }) {
           {MONTHS.map(m=><option key={m} value={m}>{m}</option>)}
         </select>
       </div>
-
       <div className="summary-cards">
         <div className="card fixed-card">
           <div className="card-label">고정비 합계</div>
-          <div className="card-value mono">{fmt(totalFixed)}</div>
-          <Change p={cp1} />
+          <div className="card-value">{fmt(tf)}</div>
+          <Chg a={tf} b={pf}/>
         </div>
         <div className="card variable-card">
           <div className="card-label">변동비 합계</div>
-          <div className="card-value mono">{fmt(totalVar)}</div>
-          <Change p={cp2} />
+          <div className="card-value">{fmt(tv)}</div>
+          <Chg a={tv} b={pv}/>
         </div>
         <div className="card total-card">
           <div className="card-label">전체 합계</div>
-          <div className="card-value mono">{fmt(total)}</div>
-          <Change p={cp3} />
+          <div className="card-value">{fmt(tt)}</div>
+          <Chg a={tt} b={pt}/>
         </div>
       </div>
-
       <div className="charts-row">
         <div className="chart-card">
           <div className="chart-title">월별 비용 추이 (최근 6개월)</div>
-          <ResponsiveContainer width="100%" height={220}>
-            <BarChart data={barData} barCategoryGap="30%">
-              <XAxis dataKey="month" tick={{fill:'#8b94a8',fontSize:12}} axisLine={false} tickLine={false} />
-              <YAxis tickFormatter={v=>v>=1000000?(v/1000000).toFixed(1)+'M':v>=1000?(v/1000)+'K':v} tick={{fill:'#8b94a8',fontSize:11}} axisLine={false} tickLine={false} />
-              <Tooltip formatter={(v,n)=>[fmt(v),n]} contentStyle={{background:'#1e2433',border:'1px solid #2a3347',borderRadius:8,fontSize:12}} />
-              <Legend wrapperStyle={{fontSize:12,paddingTop:8}} />
-              <Bar dataKey="고정비" fill="#4a9eff" radius={[3,3,0,0]} />
-              <Bar dataKey="변동비" fill="#ff8c42" radius={[3,3,0,0]} />
+          <ResponsiveContainer width="100%" height={210}>
+            <BarChart data={barData} barCategoryGap="32%">
+              <XAxis dataKey="month" tick={{fill:'#a09bc8',fontSize:12}} axisLine={false} tickLine={false}/>
+              <YAxis tickFormatter={v=>v>=1000000?(v/1000000).toFixed(0)+'M':v>=1000?(v/1000)+'K':v} tick={{fill:'#a09bc8',fontSize:11}} axisLine={false} tickLine={false}/>
+              <Tooltip formatter={(v,n)=>[fmt(v),n]} contentStyle={{background:'#fff',border:'1px solid #d4cdfb',borderRadius:8,fontSize:12}}/>
+              <Legend wrapperStyle={{fontSize:12,paddingTop:8}}/>
+              <Bar dataKey="고정비" fill="#7c6fe0" radius={[4,4,0,0]}/>
+              <Bar dataKey="변동비" fill="#e8803a" radius={[4,4,0,0]}/>
             </BarChart>
           </ResponsiveContainer>
         </div>
         <div className="chart-card">
           <div className="chart-title">카테고리별 분포</div>
-          {pieData.length === 0 ? (
-            <div className="empty-state" style={{padding:'40px 20px'}}><div className="empty-icon">📊</div><div className="empty-sub">데이터 없음</div></div>
-          ) : (
-            <ResponsiveContainer width="100%" height={220}>
-              <PieChart>
-                <Pie data={pieData} cx="50%" cy="50%" innerRadius={55} outerRadius={90} dataKey="value" paddingAngle={2}>
-                  {pieData.map((entry, i) => (
-                    <Cell key={i} fill={CATEGORY_COLORS[entry.name] || '#64748b'} />
-                  ))}
-                </Pie>
-                <Tooltip formatter={(v,n)=>[fmt(v),n]} contentStyle={{background:'#1e2433',border:'1px solid #2a3347',borderRadius:8,fontSize:12}} />
-                <Legend wrapperStyle={{fontSize:11}} />
-              </PieChart>
-            </ResponsiveContainer>
-          )}
+          {pieData.length===0
+            ? <div className="empty-state" style={{padding:'30px 20px'}}><div className="empty-icon">📊</div><div className="empty-sub">데이터 없음</div></div>
+            : <ResponsiveContainer width="100%" height={210}>
+                <PieChart>
+                  <Pie data={pieData} cx="50%" cy="50%" innerRadius={52} outerRadius={85} dataKey="value" paddingAngle={2}>
+                    {pieData.map((e,i)=><Cell key={i} fill={CAT_COLORS[e.name]||'#a09bc8'}/>)}
+                  </Pie>
+                  <Tooltip formatter={(v,n)=>[fmt(v),n]} contentStyle={{background:'#fff',border:'1px solid #d4cdfb',borderRadius:8,fontSize:12}}/>
+                  <Legend wrapperStyle={{fontSize:11}}/>
+                </PieChart>
+              </ResponsiveContainer>}
         </div>
       </div>
-
-      {/* Recent items */}
       <div className="table-wrap">
         <div className="invoice-header">
-          <span className="invoice-title">이번 달 주요 비용 항목</span>
-          <span style={{fontSize:12,color:'var(--text3)'}}>{curExp.length}건</span>
+          <span className="invoice-title">이번 달 주요 항목</span>
+          <span style={{fontSize:12,color:'var(--text3)'}}>{cur.length}건</span>
         </div>
-        {curExp.length === 0 ? (
-          <div className="empty-state"><div className="empty-icon">💸</div><div className="empty-title">비용 항목이 없습니다</div><div className="empty-sub">비용 입력 메뉴에서 추가하세요</div></div>
-        ) : (
-          <table>
-            <thead><tr>
-              <th>항목명</th><th>유형</th><th>카테고리</th><th style={{textAlign:'right'}}>금액</th><th>지급일</th>
-            </tr></thead>
-            <tbody>
-              {curExp.sort((a,b)=>b.amount-a.amount).slice(0,8).map(e=>(
+        {top6.length===0
+          ? <div className="empty-state"><div className="empty-icon">💸</div><div className="empty-title">항목 없음</div></div>
+          : <table>
+              <thead><tr><th>항목명</th><th>유형</th><th>카테고리</th><th style={{textAlign:'right'}}>금액</th><th>지급일</th></tr></thead>
+              <tbody>{top6.map(e=>(
                 <tr key={e.id}>
                   <td style={{fontWeight:500}}>{e.name}</td>
                   <td><span className={`type-badge ${e.type}`}>{e.type==='fixed'?'고정비':'변동비'}</span></td>
-                  <td style={{color:'var(--text2)'}}>{e.category}</td>
+                  <td style={{color:'var(--text2)',fontSize:12}}>{e.category}</td>
                   <td className="amount-cell">{fmt(e.amount)}</td>
-                  <td style={{color:'var(--text2)'}}>{e.payDay ? `매월 ${e.payDay}일` : '-'}</td>
+                  <td style={{color:'var(--text2)',fontSize:12}}>{e.payDay?`매월 ${e.payDay}일`:'-'}</td>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
+              ))}</tbody>
+            </table>}
       </div>
     </div>
   );
 }
 
-// ─── Expenses Page ───────────────────────────────────────────────
-function ExpensesPage({ state, dispatch, month, setMonth, toast }) {
-  const [filterType, setFilterType] = useState('all');
-  const [filterCat, setFilterCat] = useState('all');
-  const [sortBy, setSortBy] = useState('amount');
-  const [editingExp, setEditingExp] = useState(null);
-  const [showModal, setShowModal] = useState(false);
-  const [matchExp, setMatchExp] = useState(null);
+/* ── Expenses Page ── */
+function ExpensesPage({state,dispatch,month,setMonth,toast}){
+  const [filterType,setFilterType]=useState('all');
+  const [filterCat,setFilterCat]=useState('all');
+  const [sortBy,setSortBy]=useState('amount');
+  const [editingExp,setEditingExp]=useState(null);
+  const [showModal,setShowModal]=useState(false);
+  const [matchExp,setMatchExp]=useState(null);
 
-  const filtered = state.expenses
-    .filter(e => e.month === month)
-    .filter(e => filterType === 'all' || e.type === filterType)
-    .filter(e => filterCat === 'all' || e.category === filterCat)
-    .sort((a,b) => sortBy === 'amount' ? b.amount - a.amount : a.category.localeCompare(b.category));
+  const filtered=state.expenses
+    .filter(e=>e.month===month)
+    .filter(e=>filterType==='all'||e.type===filterType)
+    .filter(e=>filterCat==='all'||e.category===filterCat)
+    .sort((a,b)=>sortBy==='amount'?b.amount-a.amount:a.category.localeCompare(b.category));
 
-  const getMatchStatus = (e) => {
-    if (!state.invoices.some(i => i.expenseId === e.id)) {
-      return e.period === '일회성' ? 'na' : 'unmatched';
-    }
-    return 'matched';
+  const getMS=e=>{
+    if(state.invoices.some(i=>i.expenseId===e.id)) return 'matched';
+    if(e.period==='일회성') return 'na';
+    return 'unmatched';
   };
-  const matchLabel = { matched:'매칭완료', unmatched:'미매칭', na:'해당없음' };
+  const msLabel={matched:'매칭완료',unmatched:'미매칭',na:'해당없음'};
 
-  const handleCopyFromPrev = () => {
-    const prevMonth = MONTHS[MONTHS.indexOf(month) + 1];
-    if (!prevMonth) return toast.show('이전 월 데이터가 없습니다', 'error');
-    const prevFixed = state.expenses.filter(e => e.month === prevMonth && e.type === 'fixed');
-    if (prevFixed.length === 0) return toast.show('복사할 고정비 항목이 없습니다');
-    const already = new Set(state.expenses.filter(e=>e.month===month).map(e=>e.name));
-    const toAdd = prevFixed.filter(e => !already.has(e.name)).map(e => ({ ...e, id: uid(), month }));
-    if (toAdd.length === 0) return toast.show('이미 모든 항목이 존재합니다');
-    toAdd.forEach(e => dispatch({ type:'ADD_EXPENSE', payload: e }));
-    toast.show(`${toAdd.length}개 고정비 항목을 복사했습니다 ✓`);
+  const handleCopy=()=>{
+    const pm=MONTHS[MONTHS.indexOf(month)+1];
+    if(!pm){toast.show('이전 월 데이터가 없습니다');return;}
+    const pf=state.expenses.filter(e=>e.month===pm&&e.type==='fixed');
+    if(!pf.length){toast.show('복사할 고정비 없음');return;}
+    const existing=new Set(state.expenses.filter(e=>e.month===month).map(e=>e.name));
+    const toAdd=pf.filter(e=>!existing.has(e.name)).map(e=>({...e,id:uid(),month}));
+    if(!toAdd.length){toast.show('이미 모든 항목이 존재합니다');return;}
+    toAdd.forEach(e=>dispatch({type:'ADD_EXPENSE',payload:e}));
+    toast.show(`${toAdd.length}개 고정비 복사 완료 ✓`);
   };
 
   return (
     <div>
-      {showModal && (
-        <ExpenseModal
-          expense={editingExp}
-          currentMonth={month}
-          onSave={e => {
-            dispatch({ type: editingExp ? 'UPDATE_EXPENSE' : 'ADD_EXPENSE', payload: e });
-            toast.show(editingExp ? '수정 완료 ✓' : '항목 추가 완료 ✓');
-          }}
-          onDelete={id => { dispatch({type:'DELETE_EXPENSE',payload:id}); toast.show('삭제 완료'); }}
-          onClose={() => { setShowModal(false); setEditingExp(null); }}
-        />
-      )}
-      {matchExp && (
-        <MatchModal
-          expense={matchExp}
-          invoices={state.invoices}
-          onMatch={(invoiceId, oldInvoiceId, expenseId) => {
-            if (invoiceId) dispatch({ type:'MATCH_INVOICE', invoiceId, expenseId });
-            else dispatch({ type:'UNMATCH_INVOICE', invoiceId: oldInvoiceId, expenseId });
-            toast.show('매칭 상태 업데이트 ✓');
-          }}
-          onClose={() => setMatchExp(null)}
-        />
-      )}
+      {showModal&&<ExpenseModal expense={editingExp} currentMonth={month}
+        onSave={e=>{dispatch({type:editingExp?'UPDATE_EXPENSE':'ADD_EXPENSE',payload:e});toast.show(editingExp?'수정 완료 ✓':'추가 완료 ✓');}}
+        onDelete={id=>{dispatch({type:'DELETE_EXPENSE',payload:id});toast.show('삭제 완료');}}
+        onClose={()=>{setShowModal(false);setEditingExp(null);}}/>}
+      {matchExp&&<MatchModal expense={matchExp} invoices={state.invoices}
+        onMatch={(iid,oldIid,eid)=>{
+          if(iid) dispatch({type:'MATCH_INVOICE',invoiceId:iid,expenseId:eid});
+          else dispatch({type:'UNMATCH_INVOICE',invoiceId:oldIid,expenseId:eid});
+          toast.show('매칭 업데이트 ✓');
+        }}
+        onClose={()=>setMatchExp(null)}/>}
       <div className="month-bar">
         <select className="month-select" value={month} onChange={e=>setMonth(e.target.value)}>
           {MONTHS.map(m=><option key={m} value={m}>{m}</option>)}
         </select>
-        <button className="btn btn-secondary" onClick={handleCopyFromPrev}>📋 전월 고정비 복사</button>
+        <button className="btn btn-secondary" onClick={handleCopy}>📋 전월 고정비 복사</button>
         <div className="ml-auto">
           <button className="btn btn-primary" onClick={()=>{setEditingExp(null);setShowModal(true);}}>+ 항목 추가</button>
         </div>
       </div>
-
       <div className="table-wrap">
         <div className="table-toolbar">
           {[['all','전체'],['fixed','고정비'],['variable','변동비']].map(([v,l])=>(
-            <span key={v} className={`filter-chip ${filterType===v?'active'+(v==='variable'?' var':''):''}`} onClick={()=>setFilterType(v)}>{l}</span>
+            <span key={v} className={`filter-chip${filterType===v?' active'+(v==='variable'?' var':''):''}`} onClick={()=>setFilterType(v)}>{l}</span>
           ))}
-          <div style={{width:1,background:'var(--border)',height:20,margin:'0 4px'}}/>
+          <div style={{width:1,background:'var(--border)',height:18,margin:'0 2px'}}/>
           <select className="select-input" value={filterCat} onChange={e=>setFilterCat(e.target.value)}>
             <option value="all">전체 카테고리</option>
             {CATEGORIES.map(c=><option key={c} value={c}>{c}</option>)}
@@ -839,87 +708,68 @@ function ExpensesPage({ state, dispatch, month, setMonth, toast }) {
             <option value="category">카테고리순</option>
           </select>
         </div>
-
-        {filtered.length === 0 ? (
-          <div className="empty-state">
-            <div className="empty-icon">💸</div>
-            <div className="empty-title">항목이 없습니다</div>
-            <div className="empty-sub">위 버튼으로 비용 항목을 추가하세요</div>
-          </div>
-        ) : (
-          <table>
-            <thead><tr>
-              <th>항목명</th><th>유형</th><th>카테고리</th><th style={{textAlign:'right'}}>금액</th>
-              <th>주기</th><th>지급일</th><th>계산서</th><th>메모</th><th>액션</th>
-            </tr></thead>
-            <tbody>
-              {filtered.map(e => {
-                const ms = getMatchStatus(e);
+        {filtered.length===0
+          ? <div className="empty-state"><div className="empty-icon">💸</div><div className="empty-title">항목이 없습니다</div><div className="empty-sub">위 버튼으로 추가하세요</div></div>
+          : <table>
+              <thead><tr>
+                <th>항목명</th><th>유형</th><th>카테고리</th><th style={{textAlign:'right'}}>금액</th>
+                <th>주기</th><th>지급일</th><th>계산서</th><th>메모</th><th></th>
+              </tr></thead>
+              <tbody>{filtered.map(e=>{
+                const ms=getMS(e);
                 return (
                   <tr key={e.id} onClick={()=>{setEditingExp(e);setShowModal(true);}}>
                     <td style={{fontWeight:500}}>{e.name}</td>
                     <td><span className={`type-badge ${e.type}`}>{e.type==='fixed'?'고정비':'변동비'}</span></td>
-                    <td><span style={{fontSize:12,color:'var(--text2)'}}>{e.category}</span></td>
+                    <td style={{fontSize:12,color:'var(--text2)'}}>{e.category}</td>
                     <td className="amount-cell">{fmt(e.amount)}</td>
                     <td style={{fontSize:12,color:'var(--text2)'}}>{e.period}</td>
-                    <td style={{fontSize:12,color:'var(--text2)'}}>{e.payDay ? `${e.payDay}일` : '-'}</td>
-                    <td><span className={`match-badge ${ms}`}>{matchLabel[ms]}</span></td>
-                    <td style={{fontSize:12,color:'var(--text3)',maxWidth:120,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{e.memo||'-'}</td>
+                    <td style={{fontSize:12,color:'var(--text2)'}}>{e.payDay?`${e.payDay}일`:'-'}</td>
+                    <td><span className={`match-badge ${ms}`}>{msLabel[ms]}</span></td>
+                    <td style={{fontSize:12,color:'var(--text3)',maxWidth:110,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{e.memo||'-'}</td>
                     <td onClick={ev=>ev.stopPropagation()}>
                       <button className="btn btn-secondary btn-sm" onClick={()=>setMatchExp(e)}>계산서</button>
                     </td>
                   </tr>
                 );
-              })}
-            </tbody>
-          </table>
+              })}</tbody>
+            </table>}
+        {filtered.length>0&&(
+          <div className="footer-sum">
+            <span>고정비: <b style={{color:'var(--fixed-text)',fontFamily:'DM Mono, monospace'}}>{fmt(filtered.filter(e=>e.type==='fixed').reduce((s,e)=>s+e.amount,0))}</b></span>
+            <span>변동비: <b style={{color:'var(--variable-text)',fontFamily:'DM Mono, monospace'}}>{fmt(filtered.filter(e=>e.type==='variable').reduce((s,e)=>s+e.amount,0))}</b></span>
+            <span>합계: <b style={{color:'var(--text)',fontFamily:'DM Mono, monospace'}}>{fmt(filtered.reduce((s,e)=>s+e.amount,0))}</b></span>
+          </div>
         )}
       </div>
-
-      {/* Summary */}
-      {filtered.length > 0 && (
-        <div style={{marginTop:16,display:'flex',gap:20,justifyContent:'flex-end',fontSize:13,color:'var(--text2)'}}>
-          <span>고정비: <span style={{color:'var(--fixed)',fontFamily:'DM Mono',fontWeight:600}}>{fmt(filtered.filter(e=>e.type==='fixed').reduce((s,e)=>s+e.amount,0))}</span></span>
-          <span>변동비: <span style={{color:'var(--variable)',fontFamily:'DM Mono',fontWeight:600}}>{fmt(filtered.filter(e=>e.type==='variable').reduce((s,e)=>s+e.amount,0))}</span></span>
-          <span>합계: <span style={{color:'var(--text)',fontFamily:'DM Mono',fontWeight:700}}>{fmt(filtered.reduce((s,e)=>s+e.amount,0))}</span></span>
-        </div>
-      )}
     </div>
   );
 }
 
-// ─── Invoice Page ────────────────────────────────────────────────
-function InvoicePage({ state, dispatch, toast }) {
-  const [drag, setDrag] = useState(false);
-  const [preview, setPreview] = useState(null);
-  const fileRef = useRef();
+/* ── Invoice Page ── */
+function InvoicePage({state,dispatch,toast}){
+  const [drag,setDrag]=useState(false);
+  const [preview,setPreview]=useState(null);
+  const fileRef=useRef();
 
-  const parseFile = (file) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const wb = XLSX.read(e.target.result, { type:'binary' });
-      const ws = wb.Sheets[wb.SheetNames[0]];
-      const rows = XLSX.utils.sheet_to_json(ws, { raw: false });
-      const mapped = rows.map(r => ({
-        id: uid(),
-        supplier: r['공급자명'] || r['거래처'] || r['공급업체'] || r['상호'] || '알 수 없음',
-        supplyAmount: parseInt(String(r['공급가액']||'0').replace(/[^0-9]/g,'')) || 0,
-        tax: parseInt(String(r['세액']||'0').replace(/[^0-9]/g,'')) || 0,
-        totalAmount: parseInt(String(r['합계금액']||r['공급가액']||'0').replace(/[^0-9]/g,'')) || 0,
-        issueDate: r['작성일자'] || r['발행일자'] || r['날짜'] || '-',
-        matched: false,
-        expenseId: null,
-      })).filter(r => r.supplier !== '알 수 없음' || r.supplyAmount > 0);
-
-      // Auto-match attempt
-      const withMatch = mapped.map(inv => {
-        const match = state.expenses.find(e =>
-          e.name.includes(inv.supplier) || inv.supplier.includes(e.name) ||
-          Math.abs(e.amount - inv.totalAmount) < 1000
-        );
-        if (match && !state.invoices.some(i => i.expenseId === match.id)) {
-          return { ...inv, matched: true, expenseId: match.id };
-        }
+  const parseFile=file=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      const wb=XLSX.read(e.target.result,{type:'binary'});
+      const ws=wb.Sheets[wb.SheetNames[0]];
+      const rows=XLSX.utils.sheet_to_json(ws,{raw:false});
+      const mapped=rows.map(r=>({
+        id:uid(),
+        supplier:r['공급자명']||r['거래처']||r['상호']||'알수없음',
+        supplyAmount:parseInt(String(r['공급가액']||'0').replace(/[^0-9]/g,''))||0,
+        tax:parseInt(String(r['세액']||'0').replace(/[^0-9]/g,''))||0,
+        totalAmount:parseInt(String(r['합계금액']||r['공급가액']||'0').replace(/[^0-9]/g,''))||0,
+        issueDate:r['작성일자']||r['발행일자']||'-',
+        matched:false,expenseId:null,
+      })).filter(r=>r.supplyAmount>0);
+      const withMatch=mapped.map(inv=>{
+        const m=state.expenses.find(e=>e.name.includes(inv.supplier)||inv.supplier.includes(e.name)||Math.abs(e.amount-inv.totalAmount)<1000);
+        if(m&&!state.invoices.some(i=>i.expenseId===m.id)) return {...inv,matched:true,expenseId:m.id};
         return inv;
       });
       setPreview(withMatch);
@@ -927,165 +777,110 @@ function InvoicePage({ state, dispatch, toast }) {
     reader.readAsBinaryString(file);
   };
 
-  const confirmUpload = () => {
-    dispatch({ type:'ADD_INVOICES', payload: preview });
-    preview.filter(i=>i.matched).forEach(inv => {
-      dispatch({ type:'MATCH_INVOICE', invoiceId: inv.id, expenseId: inv.expenseId });
-    });
-    toast.show(`${preview.length}건 업로드 완료 (${preview.filter(i=>i.matched).length}건 자동 매칭) ✓`);
+  const confirmUpload=()=>{
+    dispatch({type:'ADD_INVOICES',payload:preview});
+    preview.filter(i=>i.matched).forEach(inv=>dispatch({type:'MATCH_INVOICE',invoiceId:inv.id,expenseId:inv.expenseId}));
+    toast.show(`${preview.length}건 업로드 (${preview.filter(i=>i.matched).length}건 자동매칭) ✓`);
     setPreview(null);
   };
 
-  const matched = state.invoices.filter(i=>i.matched);
-  const unmatched = state.invoices.filter(i=>!i.matched);
-  const totalAmt = state.invoices.reduce((s,i)=>s+i.totalAmount,0);
-  const matchedAmt = matched.reduce((s,i)=>s+i.totalAmount,0);
+  const matched=state.invoices.filter(i=>i.matched);
+  const unmatched=state.invoices.filter(i=>!i.matched);
+  const matchedAmt=matched.reduce((s,i)=>s+i.totalAmount,0);
+
+  const thStyle={padding:'10px 14px',textAlign:'left',fontSize:11,color:'var(--text3)',background:'var(--bg3)',borderBottom:'1px solid var(--border)'};
+  const tdStyle=(extra={})=>({padding:'10px 14px',...extra});
 
   return (
     <div>
-      {/* Upload */}
-      <div
-        className={`upload-area ${drag?'drag':''}`}
+      <div className={`upload-area ${drag?'drag':''}`}
         onDragOver={e=>{e.preventDefault();setDrag(true);}}
         onDragLeave={()=>setDrag(false)}
-        onDrop={e=>{e.preventDefault();setDrag(false);const f=e.dataTransfer.files[0];if(f)parseFile(f);}}
-        onClick={()=>fileRef.current.click()}
-      >
-        <input ref={fileRef} type="file" accept=".xlsx,.xls,.csv" style={{display:'none'}}
-          onChange={e=>{if(e.target.files[0])parseFile(e.target.files[0]);}} />
+        onDrop={e=>{e.preventDefault();setDrag(false);if(e.dataTransfer.files[0])parseFile(e.dataTransfer.files[0]);}}
+        onClick={()=>fileRef.current.click()}>
+        <input ref={fileRef} type="file" accept=".xlsx,.xls,.csv" style={{display:'none'}} onChange={e=>{if(e.target.files[0])parseFile(e.target.files[0]);}}/>
         <div className="upload-icon">📂</div>
         <div className="upload-title">세금계산서 엑셀 파일 업로드</div>
-        <div className="upload-sub">홈택스 계산서 목록 엑셀 (.xlsx/.xls/.csv) 드래그 또는 클릭<br/>필수 컬럼: 공급자명, 공급가액, 세액, 작성일자</div>
-        <div style={{marginTop:16,fontSize:11,color:'var(--text3)'}}>지원 샘플 컬럼명: 공급자명 / 거래처 / 공급가액 / 합계금액 / 세액 / 작성일자</div>
+        <div className="upload-sub">홈택스 계산서 목록 (.xlsx/.xls/.csv) 드래그 또는 클릭<br/>필수 컬럼: 공급자명, 공급가액, 세액, 작성일자</div>
       </div>
 
-      {/* Preview */}
-      {preview && (
-        <div className="invoice-card" style={{marginTop:20}}>
+      {preview&&(
+        <div className="invoice-card">
           <div className="invoice-header">
             <div>
               <div className="invoice-title">업로드 미리보기 — {preview.length}건</div>
-              <div className="stat-row">
-                <div className="stat-item">자동 매칭: <span style={{color:'var(--success)'}}>{preview.filter(i=>i.matched).length}건</span></div>
-                <div className="stat-item">미매칭: <span style={{color:'var(--danger)'}}>{preview.filter(i=>!i.matched).length}건</span></div>
+              <div style={{fontSize:12,color:'var(--text2)',marginTop:4}}>
+                자동매칭 <span style={{color:'var(--success)',fontWeight:600}}>{preview.filter(i=>i.matched).length}건</span> &nbsp;
+                미매칭 <span style={{color:'var(--danger)',fontWeight:600}}>{preview.filter(i=>!i.matched).length}건</span>
               </div>
             </div>
-            <div className="flex gap-2">
-              <button className="btn btn-secondary" onClick={()=>setPreview(null)}>취소</button>
-              <button className="btn btn-primary" onClick={confirmUpload}>확정 저장</button>
+            <div style={{display:'flex',gap:8}}>
+              <button className="btn btn-secondary btn-sm" onClick={()=>setPreview(null)}>취소</button>
+              <button className="btn btn-primary btn-sm" onClick={confirmUpload}>확정 저장</button>
             </div>
           </div>
           <table style={{width:'100%',borderCollapse:'collapse'}}>
-            <thead><tr>
-              {['공급자','공급가액','세액','합계','일자','매칭'].map(h=>(
-                <th key={h} style={{padding:'10px 14px',textAlign:'left',fontSize:11,color:'var(--text3)',background:'var(--bg3)',borderBottom:'1px solid var(--border)'}}>{h}</th>
-              ))}
-            </tr></thead>
-            <tbody>
-              {preview.map(inv=>(
-                <tr key={inv.id} style={{borderBottom:'1px solid var(--border)'}}>
-                  <td style={{padding:'10px 14px'}}>{inv.supplier}</td>
-                  <td className="amount-cell" style={{padding:'10px 14px'}}>{fmt(inv.supplyAmount)}</td>
-                  <td className="amount-cell" style={{padding:'10px 14px'}}>{fmt(inv.tax)}</td>
-                  <td className="amount-cell" style={{padding:'10px 14px',fontWeight:600}}>{fmt(inv.totalAmount)}</td>
-                  <td style={{padding:'10px 14px',fontSize:12,color:'var(--text2)'}}>{inv.issueDate}</td>
-                  <td style={{padding:'10px 14px'}}>
-                    {inv.matched
-                      ? <span className="match-badge matched">자동매칭</span>
-                      : <span className="match-badge unmatched">미매칭</span>}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
+            <thead><tr>{['공급자','합계','일자','매칭'].map(h=><th key={h} style={thStyle}>{h}</th>)}</tr></thead>
+            <tbody>{preview.map(inv=>(
+              <tr key={inv.id} style={{borderBottom:'1px solid var(--border)'}}>
+                <td style={tdStyle()}>{inv.supplier}</td>
+                <td className="amount-cell" style={tdStyle({fontWeight:600})}>{fmt(inv.totalAmount)}</td>
+                <td style={tdStyle({fontSize:12,color:'var(--text2)'})}>{inv.issueDate}</td>
+                <td style={tdStyle()}><span className={`match-badge ${inv.matched?'matched':'unmatched'}`}>{inv.matched?'자동매칭':'미매칭'}</span></td>
+              </tr>
+            ))}</tbody>
           </table>
         </div>
       )}
 
-      {/* Stats */}
-      <div className="match-stats" style={{marginTop:20}}>
-        <div className="match-stat-card">
-          <div className="val">{state.invoices.length}</div>
-          <div className="lbl">전체 계산서</div>
-        </div>
-        <div className="match-stat-card">
-          <div className="val" style={{color:'var(--success)'}}>{matched.length}</div>
-          <div className="lbl">매칭완료</div>
-        </div>
-        <div className="match-stat-card">
-          <div className="val" style={{color:'var(--danger)'}}>{unmatched.length}</div>
-          <div className="lbl">미매칭</div>
-        </div>
-        <div className="match-stat-card">
-          <div className="val mono" style={{fontSize:16}}>{fmt(matchedAmt)}</div>
-          <div className="lbl">매칭 금액</div>
-        </div>
+      <div className="match-stats" style={{marginTop:18}}>
+        <div className="match-stat-card"><div className="val">{state.invoices.length}</div><div className="lbl">전체 계산서</div></div>
+        <div className="match-stat-card"><div className="val" style={{color:'var(--success)'}}>{matched.length}</div><div className="lbl">매칭완료</div></div>
+        <div className="match-stat-card"><div className="val" style={{color:'var(--danger)'}}>{unmatched.length}</div><div className="lbl">미매칭</div></div>
+        <div className="match-stat-card"><div className="val" style={{fontSize:15}}>{fmt(matchedAmt)}</div><div className="lbl">매칭 금액</div></div>
       </div>
 
-      {/* Unmatched */}
-      {unmatched.length > 0 && (
+      {unmatched.length>0&&(
         <div className="invoice-card">
           <div className="invoice-header">
             <div>
               <div className="invoice-title" style={{color:'var(--danger)'}}>⚠ 미매칭 계산서 ({unmatched.length}건)</div>
-              <div style={{fontSize:12,color:'var(--text3)',marginTop:4}}>비용 항목에 연결되지 않은 계산서입니다. 항목을 추가하거나 수동으로 연결하세요.</div>
+              <div style={{fontSize:12,color:'var(--text3)',marginTop:3}}>비용 항목에 연결되지 않은 계산서입니다</div>
             </div>
           </div>
           <table style={{width:'100%',borderCollapse:'collapse'}}>
-            <thead><tr>
-              {['공급자','공급가액','세액','합계','일자',''].map(h=>(
-                <th key={h} style={{padding:'10px 14px',textAlign:'left',fontSize:11,color:'var(--text3)',background:'var(--bg3)',borderBottom:'1px solid var(--border)'}}>{h}</th>
-              ))}
-            </tr></thead>
-            <tbody>
-              {unmatched.map(inv=>(
-                <tr key={inv.id} style={{borderBottom:'1px solid var(--border)'}}>
-                  <td style={{padding:'10px 14px'}}>{inv.supplier}</td>
-                  <td className="amount-cell" style={{padding:'10px 14px'}}>{fmt(inv.supplyAmount)}</td>
-                  <td className="amount-cell" style={{padding:'10px 14px'}}>{fmt(inv.tax)}</td>
-                  <td className="amount-cell" style={{padding:'10px 14px',fontWeight:600}}>{fmt(inv.totalAmount)}</td>
-                  <td style={{padding:'10px 14px',fontSize:12,color:'var(--text2)'}}>{inv.issueDate}</td>
-                  <td style={{padding:'10px 14px'}}>
-                    <button className="btn btn-danger btn-sm"
-                      onClick={()=>dispatch({type:'DELETE_INVOICE',payload:inv.id})}>삭제</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
+            <thead><tr>{['공급자','공급가액','세액','합계','일자',''].map(h=><th key={h} style={thStyle}>{h}</th>)}</tr></thead>
+            <tbody>{unmatched.map(inv=>(
+              <tr key={inv.id} style={{borderBottom:'1px solid var(--border)'}}>
+                <td style={tdStyle()}>{inv.supplier}</td>
+                <td className="amount-cell" style={tdStyle()}>{fmt(inv.supplyAmount)}</td>
+                <td className="amount-cell" style={tdStyle()}>{fmt(inv.tax)}</td>
+                <td className="amount-cell" style={tdStyle({fontWeight:600})}>{fmt(inv.totalAmount)}</td>
+                <td style={tdStyle({fontSize:12,color:'var(--text2)'})}>{inv.issueDate}</td>
+                <td style={tdStyle()}><button className="btn btn-danger btn-sm" onClick={()=>dispatch({type:'DELETE_INVOICE',payload:inv.id})}>삭제</button></td>
+              </tr>
+            ))}</tbody>
           </table>
         </div>
       )}
 
-      {/* All invoices */}
-      {matched.length > 0 && (
+      {matched.length>0&&(
         <div className="invoice-card">
-          <div className="invoice-header">
-            <div className="invoice-title">매칭완료 계산서 ({matched.length}건)</div>
-          </div>
+          <div className="invoice-header"><span className="invoice-title">매칭완료 계산서 ({matched.length}건)</span></div>
           <table style={{width:'100%',borderCollapse:'collapse'}}>
-            <thead><tr>
-              {['공급자','합계','일자','연결 항목',''].map(h=>(
-                <th key={h} style={{padding:'10px 14px',textAlign:'left',fontSize:11,color:'var(--text3)',background:'var(--bg3)',borderBottom:'1px solid var(--border)'}}>{h}</th>
-              ))}
-            </tr></thead>
-            <tbody>
-              {matched.map(inv=>{
-                const exp = state.expenses.find(e=>e.id===inv.expenseId);
-                return (
-                  <tr key={inv.id} style={{borderBottom:'1px solid var(--border)'}}>
-                    <td style={{padding:'10px 14px'}}>{inv.supplier}</td>
-                    <td className="amount-cell" style={{padding:'10px 14px',fontWeight:600}}>{fmt(inv.totalAmount)}</td>
-                    <td style={{padding:'10px 14px',fontSize:12,color:'var(--text2)'}}>{inv.issueDate}</td>
-                    <td style={{padding:'10px 14px'}}>
-                      {exp ? <span style={{fontSize:12,background:'var(--bg4)',padding:'3px 8px',borderRadius:4}}>{exp.name}</span> : '-'}
-                    </td>
-                    <td style={{padding:'10px 14px'}}>
-                      <button className="btn btn-secondary btn-sm"
-                        onClick={()=>dispatch({type:'UNMATCH_INVOICE',invoiceId:inv.id,expenseId:inv.expenseId})}>해제</button>
-                    </td>
-                  </tr>
-                );
-              })}
-            </tbody>
+            <thead><tr>{['공급자','합계','일자','연결 항목',''].map(h=><th key={h} style={thStyle}>{h}</th>)}</tr></thead>
+            <tbody>{matched.map(inv=>{
+              const exp=state.expenses.find(e=>e.id===inv.expenseId);
+              return (
+                <tr key={inv.id} style={{borderBottom:'1px solid var(--border)'}}>
+                  <td style={tdStyle()}>{inv.supplier}</td>
+                  <td className="amount-cell" style={tdStyle({fontWeight:600})}>{fmt(inv.totalAmount)}</td>
+                  <td style={tdStyle({fontSize:12,color:'var(--text2)'})}>{inv.issueDate}</td>
+                  <td style={tdStyle()}>{exp?<span style={{fontSize:12,background:'var(--fixed-dim)',color:'var(--fixed-text)',padding:'2px 8px',borderRadius:4}}>{exp.name}</span>:'-'}</td>
+                  <td style={tdStyle()}><button className="btn btn-secondary btn-sm" onClick={()=>dispatch({type:'UNMATCH_INVOICE',invoiceId:inv.id,expenseId:inv.expenseId})}>해제</button></td>
+                </tr>
+              );
+            })}</tbody>
           </table>
         </div>
       )}
@@ -1093,145 +888,98 @@ function InvoicePage({ state, dispatch, toast }) {
   );
 }
 
-// ─── Settings / Export ────────────────────────────────────────────
-function SettingsPage({ state, month, toast }) {
-  const exportExcel = () => {
-    const exps = state.expenses.filter(e=>e.month===month);
-    const data = exps.map(e=>{
-      const inv = state.invoices.find(i=>i.expenseId===e.id);
-      return {
-        '항목명': e.name,
-        '유형': e.type==='fixed'?'고정비':'변동비',
-        '카테고리': e.category,
-        '금액': e.amount,
-        '주기': e.period,
-        '지급일': e.payDay,
-        '메모': e.memo,
-        '매칭여부': inv ? '매칭완료' : '미매칭',
-        '공급자': inv ? inv.supplier : '-',
-        '계산서금액': inv ? inv.totalAmount : '-',
-      };
+/* ── Settings Page ── */
+function SettingsPage({state,month,toast}){
+  const exportExp=()=>{
+    const data=state.expenses.filter(e=>e.month===month).map(e=>{
+      const inv=state.invoices.find(i=>i.expenseId===e.id);
+      return {'항목명':e.name,'유형':e.type==='fixed'?'고정비':'변동비','카테고리':e.category,'금액':e.amount,'주기':e.period,'지급일':e.payDay,'메모':e.memo,'매칭여부':inv?'매칭완료':'미매칭','공급자':inv?inv.supplier:'-'};
     });
-    const ws = XLSX.utils.json_to_sheet(data);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, '비용내역');
-    XLSX.writeFile(wb, `비용내역_${month}.xlsx`);
+    const ws=XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,ws,'비용내역');XLSX.writeFile(wb,`비용내역_${month}.xlsx`);
     toast.show('엑셀 다운로드 완료 ✓');
   };
-
-  const exportInvoices = () => {
-    const data = state.invoices.map(i=>({
-      '공급자명': i.supplier,
-      '공급가액': i.supplyAmount,
-      '세액': i.tax,
-      '합계금액': i.totalAmount,
-      '작성일자': i.issueDate,
-      '매칭여부': i.matched ? '매칭완료' : '미매칭',
-    }));
-    const ws = XLSX.utils.json_to_sheet(data);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, '계산서목록');
-    XLSX.writeFile(wb, `계산서목록_${month}.xlsx`);
+  const exportInv=()=>{
+    const data=state.invoices.map(i=>({'공급자명':i.supplier,'공급가액':i.supplyAmount,'세액':i.tax,'합계금액':i.totalAmount,'작성일자':i.issueDate,'매칭여부':i.matched?'매칭완료':'미매칭'}));
+    const ws=XLSX.utils.json_to_sheet(data);const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,ws,'계산서');XLSX.writeFile(wb,`계산서목록.xlsx`);
     toast.show('엑셀 다운로드 완료 ✓');
   };
-
-  const printPage = () => window.print();
-
-  const clearAll = () => {
-    if (!window.confirm('모든 데이터를 삭제하시겠습니까? 복구할 수 없습니다.')) return;
-    localStorage.removeItem('app_state');
-    window.location.reload();
+  const exportSample=()=>{
+    const s=[{'공급자명':'거래처A','공급가액':1000000,'세액':100000,'합계금액':1100000,'작성일자':'2026-06-10'},
+             {'공급자명':'거래처B','공급가액':500000,'세액':50000,'합계금액':550000,'작성일자':'2026-06-15'}];
+    const ws=XLSX.utils.json_to_sheet(s);const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,ws,'샘플');XLSX.writeFile(wb,'세금계산서_샘플양식.xlsx');
+    toast.show('샘플 다운로드 완료 ✓');
   };
+  const clearAll=()=>{
+    if(!window.confirm('모든 데이터를 삭제하시겠습니까? 복구할 수 없습니다.'))return;
+    localStorage.removeItem('app_state_v2'); window.location.reload();
+  };
+
+  const BtnRow=({onClick,children})=>(
+    <button className="btn btn-secondary" onClick={onClick} style={{justifyContent:'flex-start',width:'100%',marginBottom:8}}>
+      {children}
+    </button>
+  );
 
   return (
-    <div style={{maxWidth:600}}>
+    <div style={{maxWidth:560}}>
       <div className="card" style={{marginBottom:16}}>
-        <div style={{fontSize:15,fontWeight:700,marginBottom:16}}>📥 데이터 내보내기</div>
-        <div style={{display:'flex',flexDirection:'column',gap:10}}>
-          <button className="btn btn-secondary" onClick={exportExcel}>
-            📊 {month} 비용 내역 엑셀 다운로드
-          </button>
-          <button className="btn btn-secondary" onClick={exportInvoices}>
-            🧾 전체 세금계산서 목록 엑셀 다운로드
-          </button>
-          <button className="btn btn-secondary" onClick={printPage}>
-            🖨 현재 화면 인쇄 / PDF 저장
-          </button>
-        </div>
+        <div style={{fontSize:14,fontWeight:700,marginBottom:14}}>📥 데이터 내보내기</div>
+        <BtnRow onClick={exportExp}>📊 {month} 비용 내역 엑셀 다운로드</BtnRow>
+        <BtnRow onClick={exportInv}>🧾 전체 계산서 목록 엑셀 다운로드</BtnRow>
+        <BtnRow onClick={exportSample}>📄 계산서 업로드 샘플 양식 다운로드</BtnRow>
+        <BtnRow onClick={()=>window.print()}>🖨 현재 화면 인쇄 / PDF 저장</BtnRow>
       </div>
-
-      <div className="card" style={{marginBottom:16}}>
-        <div style={{fontSize:15,fontWeight:700,marginBottom:4}}>📋 샘플 엑셀 다운로드</div>
-        <div style={{fontSize:12,color:'var(--text3)',marginBottom:14}}>세금계산서 업로드용 샘플 양식</div>
-        <button className="btn btn-secondary" onClick={()=>{
-          const sample = [
-            { '공급자명':'거래처A', '공급가액':1000000, '세액':100000, '합계금액':1100000, '작성일자':'2026-06-10' },
-            { '공급자명':'거래처B', '공급가액':500000, '세액':50000, '합계금액':550000, '작성일자':'2026-06-15' },
-          ];
-          const ws = XLSX.utils.json_to_sheet(sample);
-          const wb = XLSX.utils.book_new();
-          XLSX.utils.book_append_sheet(wb, ws, '계산서');
-          XLSX.writeFile(wb, '세금계산서_샘플양식.xlsx');
-          toast.show('샘플 양식 다운로드 완료 ✓');
-        }}>📄 샘플 양식 다운로드</button>
-      </div>
-
-      <div className="card" style={{borderColor:'var(--danger)'}}>
-        <div style={{fontSize:15,fontWeight:700,marginBottom:4,color:'var(--danger)'}}>⚠ 위험 영역</div>
-        <div style={{fontSize:12,color:'var(--text3)',marginBottom:14}}>아래 작업은 되돌릴 수 없습니다</div>
+      <div className="card" style={{marginBottom:16,borderColor:'var(--danger)'}}>
+        <div style={{fontSize:14,fontWeight:700,color:'var(--danger)',marginBottom:10}}>⚠ 위험 영역</div>
         <button className="btn btn-danger" onClick={clearAll}>🗑 모든 데이터 초기화</button>
       </div>
-
-      <div style={{marginTop:24,padding:16,background:'var(--bg3)',borderRadius:'var(--radius-sm)',fontSize:12,color:'var(--text3)'}}>
-        <div style={{fontWeight:600,color:'var(--text2)',marginBottom:6}}>버전 정보</div>
-        <div>법인 고정비·변동비 관리 v1.0.0</div>
-        <div style={{marginTop:4}}>데이터는 브라우저 로컬스토리지에 저장됩니다.</div>
+      <div style={{background:'var(--bg3)',borderRadius:var(--radius-sm),padding:'14px 16px',fontSize:12,color:'var(--text3)',borderRadius:8}}>
+        <div style={{fontWeight:600,color:'var(--text2)',marginBottom:4}}>버전 정보</div>
+        <div>법인 고정비·변동비 관리 v1.0</div>
+        <div style={{marginTop:3}}>데이터는 브라우저 localStorage에 저장됩니다.</div>
       </div>
     </div>
   );
 }
 
-// ─── App ─────────────────────────────────────────────────────────
-function App() {
-  const initial = LS.get('app_state', {
-    expenses: SEED_EXPENSES,
-    invoices: SEED_INVOICES,
-  });
-  const [state, dispatch] = useReducer(appReducer, initial);
-  const [page, setPage] = useState('dashboard');
-  const [month, setMonth] = useState(nowYM());
-  const toast = useToast();
+/* ── App ── */
+function App(){
+  const initial=LS.get('app_state_v2',SEED);
+  const [state,dispatch]=useReducer(appReducer,initial);
+  const [page,setPage]=useState('dashboard');
+  const [month,setMonth]=useState(nowYM());
+  const toast=useToast();
 
-  const navItems = [
-    { id:'dashboard', icon:'📊', label:'대시보드' },
-    { id:'expenses', icon:'💸', label:'비용 입력' },
-    { id:'invoices', icon:'🧾', label:'계산서 매칭' },
-    { id:'settings', icon:'⚙️', label:'설정·내보내기' },
+  const navItems=[
+    {id:'dashboard',icon:'📊',label:'대시보드'},
+    {id:'expenses',icon:'💸',label:'비용 입력'},
+    {id:'invoices',icon:'🧾',label:'계산서 매칭'},
+    {id:'settings',icon:'⚙️',label:'설정·내보내기'},
   ];
-
-  const pageTitle = {
-    dashboard: { title:'대시보드', sub:'이번 달 비용 현황 한눈에 보기' },
-    expenses: { title:'비용 항목 관리', sub:'고정비·변동비 입력 및 편집' },
-    invoices: { title:'세금계산서 매칭', sub:'계산서 업로드 및 비용 항목 연결' },
-    settings: { title:'설정 · 내보내기', sub:'엑셀 다운로드, 데이터 관리' },
+  const pageMeta={
+    dashboard:{title:'대시보드',sub:'이번 달 비용 현황'},
+    expenses:{title:'비용 항목 관리',sub:'고정비·변동비 입력 및 편집'},
+    invoices:{title:'세금계산서 매칭',sub:'업로드 및 비용 항목 연결'},
+    settings:{title:'설정 · 내보내기',sub:'엑셀 다운로드, 데이터 관리'},
   };
-
-  const pg = pageTitle[page];
+  const pm=pageMeta[page];
 
   return (
-    <div id="root-inner" style={{display:'flex',width:'100%'}}>
-      {/* Sidebar */}
+    <>
       <nav className="sidebar">
         <div className="sidebar-logo">
           <div className="logo-icon">💼</div>
           <div className="logo-title">비용 관리</div>
-          <div className="logo-sub">법인 고정비 · 변동비</div>
+          <div className="logo-sub">고정비 · 변동비</div>
         </div>
         <div className="sidebar-nav">
-          <div className="nav-section-label">메뉴</div>
+          <div className="nav-label">메뉴</div>
           {navItems.map(n=>(
-            <div key={n.id} className={`nav-item ${page===n.id?'active':''}`} onClick={()=>setPage(n.id)}>
-              <span className="nav-icon">{n.icon}</span>
+            <div key={n.id} className={`nav-item${page===n.id?' active':''}`} onClick={()=>setPage(n.id)}>
+              <span className="ni">{n.icon}</span>
               <span>{n.label}</span>
             </div>
           ))}
@@ -1241,36 +989,30 @@ function App() {
           <div>로컬스토리지 (MVP)</div>
         </div>
       </nav>
-
-      {/* Main */}
       <div className="main-content">
         <div className="page-header">
           <div>
-            <div className="page-title">{pg.title}</div>
-            <div className="page-sub">{pg.sub}</div>
+            <div className="page-title">{pm.title}</div>
+            <div className="page-sub">{pm.sub}</div>
           </div>
           <div style={{fontSize:12,color:'var(--text3)',textAlign:'right'}}>
-            <div style={{fontFamily:'DM Mono'}}>{new Date().toLocaleDateString('ko-KR')}</div>
+            <div style={{fontFamily:'DM Mono,monospace'}}>{new Date().toLocaleDateString('ko-KR')}</div>
             <div style={{marginTop:2}}>총 {state.expenses.length}개 항목</div>
           </div>
         </div>
         <div className="page-body">
-          {page === 'dashboard' && <Dashboard state={state} month={month} setMonth={setMonth} />}
-          {page === 'expenses' && <ExpensesPage state={state} dispatch={dispatch} month={month} setMonth={setMonth} toast={toast} />}
-          {page === 'invoices' && <InvoicePage state={state} dispatch={dispatch} toast={toast} />}
-          {page === 'settings' && <SettingsPage state={state} month={month} toast={toast} />}
+          {page==='dashboard'&&<Dashboard state={state} month={month} setMonth={setMonth}/>}
+          {page==='expenses'&&<ExpensesPage state={state} dispatch={dispatch} month={month} setMonth={setMonth} toast={toast}/>}
+          {page==='invoices'&&<InvoicePage state={state} dispatch={dispatch} toast={toast}/>}
+          {page==='settings'&&<SettingsPage state={state} month={month} toast={toast}/>}
         </div>
       </div>
-
-      {/* Toasts */}
-      {toast.toasts.map(t=>(
-        <div key={t.id} className="toast">{t.msg}</div>
-      ))}
-    </div>
+      {toast.toasts.map(t=><div key={t.id} className="toast">{t.msg}</div>)}
+    </>
   );
 }
 
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.render(<App/>,document.getElementById('root'));
 </script>
 </body>
 </html>
